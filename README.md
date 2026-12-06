@@ -1,151 +1,149 @@
 # OpenCode Go Tray
 
-**English** · [Русский](README.ru.md)
+[English](README.en.md) · **Русский**
 
-Unofficial Windows tray widget that shows how much of your **OpenCode Go** subscription allowance is used — always visible, one click away from the details.
+Неофициальный виджет для панели задач Windows: показывает, сколько лимита подписки **OpenCode Go** израсходовано.
 
-> **Not built by the OpenCode team.** This is an independent, unofficial project. It is not created, endorsed or maintained by the OpenCode team and is **not affiliated with them in any way**. The name "OpenCode" is used only to describe which service the widget reads data from.
+> **Проект создан не командой OpenCode.** Это независимый неофициальный инструмент: он не создан командой OpenCode, не поддерживается ей и **никак с ней не связан**. Название «OpenCode» использовано только для того, чтобы указать, из какого сервиса виджет берёт данные.
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0a7cd6)
 ![Runtime](https://img.shields.io/badge/.NET%20Framework-4.8-512bd4)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-3ddc97)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-![Limit details popup](screenshots/card.png)
+![Карточка лимитов](screenshots/card.png)
 
-## Features
+## Возможности
 
-- **Tray gauge** — a hollow ring with the 5-hour limit percentage next to it. Color switches from green to amber to red as the limit fills up (60% / 85%).
-- **Details popup** — click the icon to see the 5-hour, weekly and monthly limits with progress bars, remaining percentages and reset times.
-- **Large badge** (optional) — a floating `96×52` pill near the tray with a big ring and percentage, for when the 16 px tray cell is too small. Draggable, remembers its position, toggled from the context menu.
-- **Auto refresh** every 60 seconds; manual refresh from the menu or the popup.
-- **Context menu** — refresh, open the OpenCode console, tray icon settings, start with Windows, exit.
-- **No dependencies** — a single self-contained executable (~330 KB) compiled against the in-box .NET Framework 4.8; no runtime installs, no background services.
+- **Иконка в трее** — пустое кольцо-диаграмма и процент 5-часового лимита рядом. Цвет меняется с зелёного на жёлтый и красный по мере расхода (60% / 85%).
+- **Карточка по клику** — 5 часов, неделя, месяц: полосы заполнения, «осталось N%» и время сброса.
+- **Крупный индикатор** — плавающая плашка `96×52` у трея с большим кольцом и процентом (ячейка трея в Windows всего 16 px). Перетаскивается, запоминает позицию, включается в меню.
+- **Автообновление** раз в 60 секунд, плюс ручное из меню и карточки.
+- **Меню правого клика** — обновить, открыть консоль OpenCode, настройки значка, автозапуск, выход.
+- **Без зависимостей** — один исполняемый файл (~330 КБ) на встроенном .NET Framework 4.8 и встроенном компиляторе C#.
 
-| Popup | Large badge | Tray |
+| Карточка | Крупный индикатор | Трей |
 | --- | --- | --- |
-| ![Popup](screenshots/card.png) | ![Badge](screenshots/badge.png) | ![Tray](screenshots/tray.png) |
+| ![Карточка](screenshots/card.png) | ![Плашка](screenshots/badge.png) | ![Трей](screenshots/tray.png) |
 
-> The user interface is currently in Russian. Pull requests for localization are welcome.
+## Как считаются лимиты
 
-## How limits are counted
+Все платные модели OpenCode Go делят один лимит:
 
-OpenCode Go shares one allowance between all paid models:
-
-| Limit | Share of the monthly allowance | Resets |
+| Лимит | Доля месячного лимита | Сброс |
 | --- | --- | --- |
-| 5 hours | 20% | 5 hours after the first request of the window |
-| Weekly | 50% | Monday 00:00 UTC |
-| Monthly | 100% | Start of the paid period |
+| 5 часов | 20% | через 5 часов после первого запроса окна |
+| Неделя | 50% | понедельник 00:00 UTC |
+| Месяц | 100% | начало оплаченного периода |
 
-The widget shows **used** percentages; the popup also shows what is left. See the [OpenCode Go docs](https://opencode.ai/docs/console/go/#usage-limits) for details.
+Виджет показывает **израсходованные** проценты, в карточке есть и «осталось». Подробности — в [документации OpenCode Go](https://opencode.ai/docs/console/go/#usage-limits).
 
-## Install
+## Установка
 
-### From a release
+### Из релиза
 
-1. Download `OpenCodeGoTray.exe` from the latest release.
-2. Run it — the icon appears in the notification area.
-3. Open the context menu and enable **Start with Windows** if you want it to launch automatically.
+1. Скачайте `OpenCodeGoTray.exe` из последнего релиза.
+2. Запустите — иконка появится в области уведомлений.
+3. В меню правого клика включите **«Запускать при входе»**, если нужен автозапуск.
 
-The executable is unsigned, so SmartScreen may warn you on first launch. Build it yourself if you prefer.
+Файл не подписан, поэтому SmartScreen может предупредить при первом запуске. Можно собрать самостоятельно.
 
-### From source
+### Из исходников
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-`install.ps1` builds the executable, copies it to `%LOCALAPPDATA%\OpenCodeGoTray`, registers autostart, creates a Start Menu shortcut and starts the widget.
+Скрипт собирает exe, копирует его в `%LOCALAPPDATA%\OpenCodeGoTray`, включает автозапуск, создаёт ярлык в меню «Пуск» и запускает виджет.
 
-### Windows 11 hides new tray icons
+### Windows 11 прячет новые значки в «^»
 
-New notification area icons land in the `^` overflow menu. Either drag the ring onto the taskbar once, or go to **Settings → Personalization → Taskbar → Other system tray icons** and enable *OpenCode Go Tray*. The same settings page is available from the context menu.
+Перетащите кольцо на панель задач один раз либо включите его в **Параметры → Персонализация → Панель задач → «Другие значки системного трея»**. Этот же раздел открывается из меню виджета.
 
-## Usage
+## Использование
 
-- **Left click** the tray icon or the badge — open the details popup.
-- **Right click** — context menu (refresh, console, large badge, tray settings, autostart, exit).
-- **Drag the badge** to move it anywhere; the position is saved.
-- **Esc** or a click outside closes the popup.
+- **Левый клик** по иконке или плашке — карточка с лимитами.
+- **Правый клик** — меню.
+- **Перетаскивание плашки** — куда угодно, позиция запоминается.
+- **Esc** или клик мимо — закрыть карточку.
 
-## Where the data comes from
+## Откуда данные
 
-The widget calls the endpoint used by the OpenCode client:
+Виджет обращается к тому же эндпоинту, что и клиент OpenCode:
 
 ```
 GET https://opencode.ai/zen/go/v1/usage
-Authorization: Bearer <opencode-go API key>
+Authorization: Bearer <ключ opencode-go>
 ```
 
-The key is read from `%USERPROFILE%\.local\share\opencode\auth.json` (provider `opencode-go`), the same file OpenCode writes after `/connect`. You can override it with the `OPENCODE_GO_KEY` environment variable.
+Ключ берётся из `%USERPROFILE%\.local\share\opencode\auth.json` (провайдер `opencode-go`) — этот файл OpenCode создаёт после `/connect`. Можно переопределить переменной окружения `OPENCODE_GO_KEY`.
 
-The endpoint is undocumented and may change without notice. The widget degrades gracefully: it keeps the last known values and shows a warning in the popup and tooltip.
+Эндпоинт недокументирован и может измениться. Виджет не падает: сохраняет последние значения и показывает предупреждение в карточке и подсказке.
 
-As stated at the top of this README: this widget is not built by the OpenCode team and is not affiliated with it in any way. It is a personal convenience tool.
+Как указано в начале этого README: виджет создан не командой OpenCode и никак с ней не связан. Это личный инструмент для удобства.
 
-## Privacy
+## Приватность
 
-- The API key never leaves your machine except in requests to `opencode.ai`.
-- No telemetry, analytics or third-party services.
-- Settings (autostart, badge on/off, badge position) are stored in `HKCU\Software\OpenCodeGoTray`.
+- Ключ не покидает машину, кроме запросов к `opencode.ai`.
+- Нет телеметрии и сторонних сервисов.
+- Настройки (автозапуск, плашка, её позиция) хранятся в `HKCU\Software\OpenCodeGoTray`.
 
-## Build
+## Сборка
 
-Requirements: Windows 10/11 and PowerShell 5.1+ (the in-box C# compiler is used, no SDK needed).
+Нужны Windows 10/11 и PowerShell 5.1+ — используется встроенный компилятор C#, SDK не требуется.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Output: `dist\OpenCodeGoTray.exe`.
+Результат: `dist\OpenCodeGoTray.exe`.
 
-Useful developer flags:
+Флаги для разработки:
 
 ```powershell
-.\dist\OpenCodeGoTray.exe --shot preview.png   # render the popup to PNG
-.\dist\OpenCodeGoTray.exe --open               # start and immediately open the popup
+.\dist\OpenCodeGoTray.exe --shot preview.png   # отрисовать карточку в PNG
+.\dist\OpenCodeGoTray.exe --open               # запустить и сразу открыть карточку
 ```
 
-Regenerate the application icon with `tools\make-icon.ps1` (writes `assets\icon.ico`).
+Иконку приложения можно пересобрать: `tools\make-icon.ps1` → `assets\icon.ico`.
 
-## Uninstall
+## Удаление
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 ```
 
-Stops the widget, removes the autostart entry, the Start Menu shortcut and `%LOCALAPPDATA%\OpenCodeGoTray`.
+Останавливает виджет, удаляет автозапуск, ярлык и `%LOCALAPPDATA%\OpenCodeGoTray`.
 
-## Troubleshooting
+## Если что-то не работает
 
-| Symptom | Fix |
+| Симптом | Решение |
 | --- | --- |
-| Popup says the `opencode-go` key is missing | Run `/connect` in OpenCode and choose OpenCode Go |
-| `HTTP 401` / `HTTP 403` | The API key was revoked or the subscription ended — reconnect in OpenCode |
-| Icon is hidden behind `^` | Drag it onto the taskbar or enable it in the taskbar settings |
-| Percentage looks stale | Right click → Refresh; the widget refreshes every 60 seconds |
-| Antivirus flags the exe | It is an unsigned single-file build; compile it locally or inspect `src\Program.cs` (single file, ~1.8k lines) |
+| В карточке «нет ключа opencode-go» | Выполните `/connect` в OpenCode и выберите OpenCode Go |
+| `HTTP 401` / `HTTP 403` | Ключ отозван или подписка закончилась — переподключитесь |
+| Иконка спрятана за `^` | Перетащите её на панель задач или включите в настройках трея |
+| Проценты не обновляются | Правый клик → «Обновить»; автообновление раз в 60 секунд |
+| Антивирус ругается на exe | Файл без подписи; соберите локально или посмотрите `src\Program.cs` |
 
-## Project layout
+## Структура
 
 ```
 .
 ├── src/
-│   ├── Program.cs        # entire application: tray, popup, badge, usage client
-│   └── app.manifest      # DPI awareness and supported OS
+│   ├── Program.cs        # всё приложение: трей, карточка, плашка, клиент API
+│   └── app.manifest      # DPI-awareness и поддерживаемые ОС
 ├── tools/
-│   └── make-icon.ps1     # generates assets/icon.ico
+│   └── make-icon.ps1     # генерация assets/icon.ico
 ├── assets/
-│   └── icon.ico          # application icon
-├── screenshots/          # images used by the READMEs
-├── build.ps1             # compiles with the in-box csc.exe
-├── install.ps1           # build + copy + autostart + shortcut + start
+│   └── icon.ico
+├── screenshots/
+├── build.ps1
+├── install.ps1
 ├── uninstall.ps1
-└── .github/workflows/    # CI build and release packaging
+└── .github/workflows/    # CI-сборка и релиз
 ```
 
-## License
+## Лицензия
 
-MIT — see [LICENSE](LICENSE).
+MIT — см. [LICENSE](LICENSE).
 
